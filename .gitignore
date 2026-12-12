@@ -1,0 +1,14 @@
+terraform copy
+docker-compose.lo.prod.yml
+docker-compose.mysqllo.prod.yml
+
+.env
+
+
+
+
+
+
+
+
+

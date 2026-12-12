@@ -1,0 +1,11 @@
+---
+# Common configuration for all application servers
+
+packages:
+  - git
+#  - nginx
+
+#nodejs_package: nodejs
+#npm_package: npm
+
+#nginx_service: nginx

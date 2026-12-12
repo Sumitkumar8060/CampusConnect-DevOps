@@ -1,0 +1,13 @@
+---
+- name: Configure CampusConnect EC2 Servers
+
+  hosts: app_servers
+
+  become: true
+
+  roles:
+    - common
+    # - nodejs
+    # - nginx
+    - docker
+    - deploy

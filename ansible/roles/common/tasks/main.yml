@@ -1,0 +1,14 @@
+---
+- name: Update Ubuntu package cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Upgrade installed Ubuntu packages
+  ansible.builtin.apt:
+    upgrade: safe
+
+#- name: Install common packages
+#  ansible.builtin.apt:
+#    name: "{{ packages }}"
+#    state: present

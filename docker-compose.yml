@@ -1,0 +1,125 @@
+#(for one ngnix container for both frontend and backend)
+
+# services:
+#   frontend:
+#     build:
+#       context: ./frontend
+#     ports:
+#       - "80:80"
+#     depends_on:
+#       - backend
+#     restart: unless-stopped
+
+#   backend:
+#     build:
+#       context: ./backend
+#     env_file:
+#       - ./.env
+#     expose:
+#       - "5000"
+#     restart: unless-stopped
+
+
+
+
+
+#for two ngnix containers for frontend and backend
+
+# services:
+
+#   frontend:
+#     build:
+#       context: ./frontend
+#       args:
+#         VITE_API_BASE_URL: /api
+#     restart: unless-stopped
+#     expose:
+#       - "80"
+
+#   backend:
+#     build:
+#       context: ./backend
+#       # dockerfile: Dockerfile
+#     env_file:
+#       - ./.env
+#     restart: unless-stopped
+#     expose:
+#       - "5000"
+
+#   nginx:
+#     image: nginx:alpine
+#     container_name: campusconnect-nginx
+#     ports:
+#       - "80:80"
+#     volumes:
+#       - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+#     depends_on:
+#       - frontend
+#       - backend
+#     restart: unless-stopped
+
+
+
+# for three database containers
+
+
+services:
+  # 1. Frontend: React + Nginx
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    expose:
+      - "80"
+    restart: unless-stopped
+
+  # 2. Backend: Node.js + Express
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    env_file:
+      - ./backend/.env
+    expose:
+      - "3000"
+    # depends_on:
+    #   - mysql
+    networks:
+      - default
+      - shared-db
+    restart: unless-stopped
+
+  # 3. Reverse Proxy Nginx
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/proxy.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - frontend
+      - backend
+    restart: unless-stopped
+
+networks:
+  shared-db:
+    external: true
+    name: campus-shared
+
+  # 4. MySQL Database
+#   mysql:
+#     image: mysql:8.4
+#     environment:
+#       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+#       MYSQL_DATABASE: campusconnect
+#       MYSQL_USER: campususer
+#       MYSQL_PASSWORD: ${DB_PASSWORD}
+#     volumes:
+#       - mysql_data:/var/lib/mysql
+#     expose:
+#       - "3306"
+#     restart: unless-stopped
+
+# volumes:
+#   mysql_data:
+

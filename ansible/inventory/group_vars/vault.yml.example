@@ -1,0 +1,19 @@
+---
+# Example secret variables for future CampusConnect deployment.
+# Do not put real passwords in this example file.
+
+
+
+
+imagekit_public_key=
+imagekit_private_key=
+imagekit_url_endpoint=
+session_secret=
+db_password =
+
+
+
+#mysql
+
+mysql_root_password=
+db_password=

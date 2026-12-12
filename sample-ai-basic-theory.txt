@@ -1,0 +1,71 @@
+alan turing
+
+-pattern recognition
+-speech and language
+-image analysis
+
+
+
+/opt/campusconnect/
+├── docker-compose.prod.yml
+├── docker-compose.mysql.prod.yml
+├── proxy.conf
+├── backend.env
+└── mysql.env
+/opt/campusconnect
+docker network create campus-shared
+docker compose -f docker-compose.prod.yml pull
+
+docker compose -f docker-compose.prod.yml up -d
+
+cd /opt/campusconnect
+
+docker compose -f docker-compose.mysql.prod.yml up -d
+
+
+roles/
+├── common/
+├── docker/
+├── nginx/
+└── deploy/
+    ├── tasks/
+    │   └── main.yml
+    ├── files/
+    │   ├── docker-compose.prod.yml
+    │   ├── docker-compose.mysql.prod.yml
+    │   └── proxy.conf
+    └── templates/ansible-playbook playbooks/site.yml --ask-vault-pass
+        ├── backend.env.j2
+        └── mysql.env.j2
+
+
+
+(how to run the ansible playbook to deploy the application on the EC2 server?)
+-> ansible-playbook playbooks/site.yml
+(if Ansible Vault file is password-protected)
+-> ansible-playbook playbooks/site.yml --ask-vault-pass
+ansible-vault edit group_vars/app_servers/vault.yml
+(how to check the syntax of the ansible playbook before running it?)
+-> ansible-playbook playbooks/site.yml --syntax-check
+
+(how to test ec2 connection with ansible)
+-> ansible app_servers -m ping
+
+
+(to check the logs of )
+-> docker compose -f /opt/campusconnect/docker-compose.prod.yml logs
+(for mysql logs)
+-> docker compose -f /opt/campusconnect/docker-compose.mysql.prod.yml logs
+
+
+
+(to encrypt the ansible vault file)
+-> ansible-vault encrypt group_vars/app_servers/vault.yml
+(to verify)
+-> cat group_vars/app_servers/vault.yml
+password is ->1234
+
+
+(to give a new name to a docker image) 
+-> docker tag current-project-backend sumitkumar0086/campusconnect-backend:1.0
+docker push sumitkumar0086/campusconnect-backend:1.0
