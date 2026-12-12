@@ -59,6 +59,12 @@ app.use((err, req, res, next) => {
         message: 'An unexpected server error occurred.',
     });
 });
+app.get('/health', (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: 'CampusConnect backend is running'
+    });
+});
 
 
 module.exports = app;
