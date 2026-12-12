@@ -1,0 +1,2 @@
+(to give perrmission to access the docker by jenkins)
+-> sudo usermod -aG docker jenkins
