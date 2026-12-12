@@ -133,7 +133,7 @@ export default function DashboardPage() {
             </div>
             
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#171717]">
-              Welcome to CampusConnect!
+              Welcome to CampusConnect! - Your Student Life Companion
             </h1>
             
             <p className="mt-3 text-sm sm:text-base text-[#555555] leading-relaxed">
